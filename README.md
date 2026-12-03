@@ -15,3 +15,4 @@ docker compose up --build
 - API: http://localhost:8000/docs
 - HEALTH: http://localhost:8000/health
 - Flower (monitoring profile): http://localhost:5555
+-![CI](https://github.com/samznaeshh/Subscription_Tracker_API/actions/workflows/ci.yml/badge.svg)
