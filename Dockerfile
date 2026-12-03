@@ -1,0 +1,25 @@
+# Dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Системные зависимости для psycopg2
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Сначала копируем только requirements для кеширования слоев
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+#копируем исходный код
+COPY . .
+
+# Непривелигированный пользователь (best practice)
+RUN useradd -m appuser && chown -R appuser:appuser /app
+USER appuser
+
+EXPOSE 8000
+
+# По умолчанию запускаем FastAPI. Celery-сервисы переопределяют CMD.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
