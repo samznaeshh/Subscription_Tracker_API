@@ -3,7 +3,7 @@
 REST API для учета личных подписок и напоминаний о предстоящих списаниях.
 
 ## Стек
-Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Celery, Redis, Docker
+Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Celery, Redis, Docker 
 
 ## Быстрый старт
 
