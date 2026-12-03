@@ -10,7 +10,7 @@ Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Celery, Redis, Docker
 ```bash
 cp .env.example .env
 docker compose up --build
-
+```
 
 API: http://localhost:8000/docs
 HEALTH: http://localhost:8000/health
